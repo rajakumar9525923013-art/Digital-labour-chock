@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+
+        <header class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Employee Service Dashboard</p>
+                <h1>Manage your team with a cleaner, faster web experience.</h1>
+                <p class="hero-text">
+                    A modern control room for employee records with secure sign-in, live metrics,
+                    polished motion, and direct CRUD actions against your Spring Boot API.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" id="loadDataBtn" type="button">Load Employees</button>
+                    <a class="btn btn-secondary" href="/swagger-ui.html">Open Swagger</a>
+                </div>
+            </div>
+
+            <aside class="auth-panel glass-card">
+                <div class="panel-header">
+                    <span class="panel-kicker">Secure Session</span>
+                    <h2>Connect to API</h2>
+                </div>
+                <form id="authForm" class="auth-form">
+                    <label>
+                        Username
+                        <input id="username" name="username" type="text" value="admin" autocomplete="username">
+                    </label>
+                    <label>
+                        Password
+                        <input id="password" name="password" type="password" value="admin123" autocomplete="current-password">
+                    </label>
+                    <button class="btn btn-primary btn-block" type="submit">Save Credentials</button>
+                </form>
+                <p class="auth-hint">Use `admin/admin123` for full access or `user/user123` for read-only access.</p>
+            </aside>
+        </header>
+
+        <main class="dashboard">
+            <section class="stats-grid">
+                <article class="stat-card glass-card">
+                    <p>Total Employees</p>
+                    <strong id="employeeCount">0</strong>
+                    <span>Live count from the API</span>
+                </article>
+                <article class="stat-card glass-card">
+                    <p>Total Payroll</p>
+                    <strong id="totalPayroll">Rs 0</strong>
+                    <span>Combined salary footprint</span>
+                </article>
+                <article class="stat-card glass-card">
+                    <p>Average Salary</p>
+                    <strong id="averageSalary">Rs 0</strong>
+                    <span>Updated after every change</span>
+                </article>
+            </section>
+
+            <section class="workspace">
+                <div class="glass-card form-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="panel-kicker">Editor</p>
+                            <h2 id="formTitle">Add Employee</h2>
+                        </div>
+                        <button class="btn btn-ghost hidden" id="cancelEditBtn" type="button">Cancel Edit</button>
+                    </div>
+
+                    <form id="employeeForm" class="employee-form">
+                        <input id="employeeId" type="hidden">
+                        <label>
+                            First Name
+                            <input id="firstName" type="text" placeholder="Aarav" required>
+                        </label>
+                        <label>
+                            Last Name
+                            <input id="lastName" type="text" placeholder="Sharma" required>
+                        </label>
+                        <label>
+                            Email
+                            <input id="email" type="email" placeholder="aarav@example.com" required>
+                        </label>
+                        <label>
+                            Salary
+                            <input id="salary" type="number" min="1" step="0.01" placeholder="55000" required>
+                        </label>
+                        <button class="btn btn-primary btn-block" id="saveEmployeeBtn" type="submit">Create Employee</button>
+                    </form>
+                </div>
+
+                <div class="glass-card list-card">
+                    <div class="section-heading">
+                        <div>
+                            <p class="panel-kicker">Team Directory</p>
+                            <h2>Employee Records</h2>
+                        </div>
+                        <button class="btn btn-secondary" id="refreshBtn" type="button">Refresh</button>
+                    </div>
+
+                    <div class="toolbar">
+                        <input id="searchInput" type="search" placeholder="Search by name or email">
+                        <div class="status-pill" id="statusPill">Ready</div>
+                    </div>
+
+                    <div id="messageBox" class="message-box hidden" role="status" aria-live="polite"></div>
+                    <div id="employeeList" class="employee-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
